@@ -1,0 +1,61 @@
+#Caleb Sperduti
+
+#---IMPORTS--------------------------------------------------------
+import csv
+#---FUNCTIONS------------------------------------------------------
+
+#---MAIN EXECUTING CODE--------------------------------------------
+
+lib_nums = []
+titles = []
+authors = []
+genres = []
+pages = []
+
+with open ("library_books.csv") as csvfile:
+    
+    file = csv.reader(csvfile)
+
+    for rec in file:
+
+        lib_nums.append(rec[0])
+        titles.append(rec[1])
+        authors.append(rec[2])
+        genres.append(rec[3])
+        pages.append(rec[4])
+
+print(f"{'Library Number':20}{'Title':20}{'Author':20}{'Genre':20}{'Pages'}") #Headers
+print()
+
+for index in range(0, len(lib_nums)):
+    print(f"{lib_nums[index]:20}{titles[index]:20}{authors[index]:20}{genres[index]:20}{pages[index]}") #Table
+    print()
+
+#Sequential Search
+found = 0
+search_title = input("Which title are you looking for: ")
+seq_count = 0
+
+for index in range(0, len(titles)):
+    seq_count += 1
+
+    if search_title in titles[index]:
+        found.append[index]
+
+print(f"Search Iterations: {seq_count}")
+
+if not found: #If list is found empty
+    print(f"sorry, your search for {search_title} wa not found: ")
+else:
+    print(f"Your search for {search_title} was found: ")
+
+    print(f"{'Library Number':20}{'Title':20}{'Author':20}{'Genre':20}{'Pages'}") #Headers
+    print()
+
+    for index in range(0, len(lib_nums)):
+        print(f"{lib_nums[found[index]]:20}{titles[found[index]]:20}{authors[found[index]]:20}{genres[found[index]]:20}{pages[found[index]]}") #Table
+        print()
+
+#----------------------------------------
+
+#Binary Search Algorithim

@@ -1,0 +1,39 @@
+#Caleb Sperduti
+
+#---IMPORTS--------------------------------------------------------
+import csv
+#---FUNCTIONS------------------------------------------------------
+
+#---MAIN EXECUTING CODE--------------------------------------------
+
+firstname = []
+lastname = []
+test1 = []
+test2 = []
+test3 = []
+
+with open ("CSV Files\class_grades-2.csv") as csvfile:
+    
+    file = csv.reader(csvfile)
+
+    for rec in file:
+
+        firstname.append(rec[0])
+        lastname.append(rec[1])
+        test1.append(rec[2])
+        test2.append(rec[3])
+        test3.append(rec[4])
+
+num_avg = []
+let_avg = []
+
+for index in range(0, len(firstname)):
+    average = (int(test1[index]) + int(test2[index]) + int(test3[index])) / 3
+    num_avg.append(average)
+
+print(f"{'First Name':20}{'Last Name':20}{'Test 1':20}{'Test 2':20}{'Test 3':20}{'# Average'}") #Headers
+print()
+
+for index in range(0, len(firstname)):
+    print(f"{firstname[index]:20}{lastname[index]:20}{test1[index]:20}{test2[index]:20}{test3[index]:20}{num_avg[index]:.2f}") #Table
+    print()

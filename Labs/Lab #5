@@ -1,0 +1,59 @@
+#Lab 5 - Caleb Sperduti
+
+#---IMPORTS--------------------------------------------------------
+import csv #Allows CSV file to be read and written
+#---FUNCTIONS------------------------------------------------------
+
+#---MAIN EXECUTING CODE--------------------------------------------
+
+libNum = []
+title = []
+author = []
+genre = []
+pgCount = []
+status = []
+
+with open("CSV Files\book_list.csv") as csvfile:
+
+    file = csv.reader(csvfile)
+
+    for rec in file: #Keeps track of total records
+        libNum.append(rec[0])
+        title.append(rec[1])
+        author.append(rec[2])
+        genre.append(rec[3])
+        pgCount.append(rec[4])
+        status.append(rec[4])
+
+    print("\t\tPersonal Library Menu")
+    print("1. Show all titles")
+    print("2. Search by title")
+    print("3. Search by author")
+    print("4. Search by genre")
+    print("5. Search by library ID")
+    print("6. Show all available")
+    print("7. Show all on loan")
+    print("8. Exit")
+
+menu_choice = int(input("Enter your search type choice: "))
+
+menu_choice = 0
+book_found = 0
+
+while menu_choice != 8:
+    if menu_choice == "1":
+        for index in range(0, len(title)):
+        print()
+        print(f"{'Title':33}{'Author':25}{'Genre':24}{'Pages':12}{'Status'}")
+    elif menu_choice == "2":
+        print("2. Search by title")
+    elif menu_choice == "2":
+        print("3. Search by author")
+    elif menu_choice == "2":
+        print("4. Search by genre")
+    elif menu_choice == "2":
+        print("5. Search by library ID")
+    elif menu_choice == "2":
+        print("2. Search by available")
+    elif menu_choice == "2":
+        print("2. Search by on loan")

@@ -30,10 +30,21 @@ let_avg = []
 for index in range(0, len(firstname)):
     average = (int(test1[index]) + int(test2[index]) + int(test3[index])) / 3
     num_avg.append(average)
+for index in range(0, len(firstname)):
+    if num_avg[index] > 89:
+        let_avg.append("A")
+    elif num_avg[index] > 79:
+        let_avg.append("B")
+    elif num_avg[index] > 69:
+        let_avg.append("C")
+    elif num_avg[index] > 59:
+        let_avg.append("D")
+    elif num_avg[index] < 60:
+        let_avg.append("F") 
 
-print(f"{'First Name':20}{'Last Name':20}{'Test 1':20}{'Test 2':20}{'Test 3':20}{'# Average'}") #Headers
+print(f"{'First Name':20}{'Last Name':20}{'Test 1':20}{'Test 2':20}{'Test 3':20}{'# Average':20}{'Letter Average'}") #Headers
 print()
 
 for index in range(0, len(firstname)):
-    print(f"{firstname[index]:20}{lastname[index]:20}{test1[index]:20}{test2[index]:20}{test3[index]:20}{num_avg[index]:.2f}") #Table
+    print(f"{firstname[index]:20}{lastname[index]:20}{test1[index]:20}{test2[index]:20}{test3[index]:20}{num_avg[index]:.2f}               {let_avg[index]}") #Table
     print()

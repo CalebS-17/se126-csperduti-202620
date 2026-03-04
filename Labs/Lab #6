@@ -1,0 +1,50 @@
+
+#7 rows: 1 - 7
+#4 seat types: A, B, C, D
+seatA = ['A', 'A', 'A', 'A', 'A', 'A', 'A']
+seatB = ['B', 'B', 'B', 'B', 'B', 'B', 'B']
+seatC = ['C', 'C', 'C', 'C', 'C', 'C', 'C']
+seatD = ['D', 'D', 'D', 'D', 'D', 'D', 'D']
+
+#print the seat map!
+for index in range(0, 7):
+    print(f"{index + 1} {seatA[index]} {seatB[index]}       {seatC[index]} {seatD[index]}")
+
+#ask user for ROW: 1 - 7
+row = int(input("Enter your desired ROW [1-7]: "))
+
+#ask user for SEAT: A, B, C, D
+seat = input("Enter your desired SEAT [A/B/C/D]: ")
+
+#check and replace with x to reserve, alert user if not
+if seat == 'A': #seatA list
+    if seatA[row - 1] != "X":
+        seatA[row - 1] = "X"
+    else:
+        print(f"Sorry, seat {row}{seat} is already taken.")
+elif seat == 'B':
+    if seatB[row - 1] != "X":
+        seatB[row - 1] = "X"
+    else:
+        print(f"Sorry, seat {row}{seat} is already taken.")
+elif seat == 'C':
+    if seatC[row - 1] != "X":
+        seatC[row - 1] = "X"
+    else:
+        print(f"Sorry, seat {row}{seat} is already taken.")
+elif seat == 'D':
+    if seatD[row - 1] != "X":
+        seatD[row - 1] = "X"
+    else:
+        print(f"Sorry, seat {row}{seat} is already taken.")
+else:
+        print(f"Sorry, seat {row}{seat} is already taken.")
+
+
+#reprint seating chart
+for index in range(0, 7):
+     print(f"{index + 1} {seatA[index]} {seatB[index]}       {seatC[index]} {seatD[index]}")
+
+#Just need to put into a loop
+
+

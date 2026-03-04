@@ -13,7 +13,7 @@ genre = []
 pgCount = []
 status = []
 
-with open("CSV Files\book_list.csv") as csvfile:
+with open("CSV Files/book_list.csv") as csvfile:
 
     file = csv.reader(csvfile)
 
@@ -23,7 +23,7 @@ with open("CSV Files\book_list.csv") as csvfile:
         author.append(rec[2])
         genre.append(rec[3])
         pgCount.append(rec[4])
-        status.append(rec[4])
+        status.append(rec[5])
 
     print("\t\tPersonal Library Menu")
     print("1. Show all titles")
@@ -35,16 +35,17 @@ with open("CSV Files\book_list.csv") as csvfile:
     print("7. Show all on loan")
     print("8. Exit")
 
-menu_choice = int(input("Enter your search type choice: "))
-
 menu_choice = 0
 book_found = 0
 
 while menu_choice != 8:
-    if menu_choice == "1":
+    menu_choice = int(input("Enter your search type choice: "))
+
+    if menu_choice == 1:
+        print(f"{'LIB #':33}{'TITLE':25}{'AUTHOR':25}{'GENRE':24}{'Pages':30}{'STATUS: Available/On Loan'}")
         for index in range(0, len(title)):
-        print()
-        print(f"{'Title':33}{'Author':25}{'Genre':24}{'Pages':12}{'Status'}")
+            print()
+            print(f"{libNum[index]:33}{title[index]:25}{author[index]:25}{genre[index]:24}{pgCount[index]:12}{status[index]}")
     elif menu_choice == "2":
         print("2. Search by title")
     elif menu_choice == "2":

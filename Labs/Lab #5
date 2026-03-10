@@ -1,11 +1,16 @@
-#Lab 5 - Caleb Sperduti
+#Name: Caleb Sperduti
+#Date: 3/10/2026
+#Lab #5
+
+#This program is a small library catalogue that allows you to a search for a book using the six different search options on a display menu. It uses sequential search, allowing you to search by title, author, genre, library number, and availability status.
 
 #---IMPORTS--------------------------------------------------------
-import csv #Allows CSV file to be read and written
+import csv      #Allows CSV file to be read and written
 #---FUNCTIONS------------------------------------------------------
 
 #---MAIN EXECUTING CODE--------------------------------------------
 
+# Lists that store information from the CSV file
 libNum = []
 title = []
 author = []
@@ -13,11 +18,12 @@ genre = []
 pgCount = []
 status = []
 
+# Opens the CSV file containing the book data
 with open("CSV Files/book_list.csv") as csvfile:
 
-    file = csv.reader(csvfile)
+    file = csv.reader(csvfile)      #Reads the CSV file
 
-    for rec in file: #Keeps track of total records
+    for rec in file:        #Keeps track of total records
         libNum.append(rec[0])
         title.append(rec[1])
         author.append(rec[2])
@@ -25,36 +31,92 @@ with open("CSV Files/book_list.csv") as csvfile:
         pgCount.append(rec[4])
         status.append(rec[5])
 
+    #Displays the menu options to the user
     print("\t\tPersonal Library Menu")
     print("1. Show all titles")
     print("2. Search by title")
     print("3. Search by author")
     print("4. Search by genre")
     print("5. Search by library ID")
-    print("6. Show all available")
-    print("7. Show all on loan")
-    print("8. Exit")
+    print("6. Search by status")
+    print("7. Exit")
 
 menu_choice = 0
-book_found = 0
 
-while menu_choice != 8:
+#Loop keeps running until the user selects option 7 (Exit)
+while menu_choice != 7:
     menu_choice = int(input("Enter your search type choice: "))
 
+    #Different search options
     if menu_choice == 1:
         print(f"{'LIB #':33}{'TITLE':25}{'AUTHOR':25}{'GENRE':24}{'Pages':30}{'STATUS: Available/On Loan'}")
         for index in range(0, len(title)):
             print()
             print(f"{libNum[index]:33}{title[index]:25}{author[index]:25}{genre[index]:24}{pgCount[index]:12}{status[index]}")
-    elif menu_choice == "2":
-        print("2. Search by title")
-    elif menu_choice == "2":
-        print("3. Search by author")
-    elif menu_choice == "2":
-        print("4. Search by genre")
-    elif menu_choice == "2":
-        print("5. Search by library ID")
-    elif menu_choice == "2":
-        print("2. Search by available")
-    elif menu_choice == "2":
-        print("2. Search by on loan")
+    elif menu_choice == 2:
+        titles = input("2. Search by title: ")
+        book_found = 0
+        for index in range(0, len(title)):
+            if titles.lower() in title[index].lower():
+                print()
+                print(f"{'Title':33}{'Author':25}{'Genre':24}{'Pages':12}{'Status'}")
+                print()
+                print(f"{title[index]:33}{author[index]:25}{genre[index]:24}{pgCount[index]:12}{status[index]}")
+                print()
+                book_found += 1
+        if book_found == 0:
+            print("No book was found.")
+    elif menu_choice == 3:
+        authors = input("3. Search by author: ")
+        book_found = 0
+        for index in range(0, len(title)):
+            if author[index].lower() == authors.lower():
+                print()
+                print(f"{'Title':33}{'Author':25}{'Genre':24}{'Pages':12}{'Status'}")
+                print()
+                print(f"{title[index]:33}{author[index]:25}{genre[index]:24}{pgCount[index]:12}{status[index]}")
+                print()
+                book_found += 1
+        if book_found == 0:
+            print("No book was found.")
+    elif menu_choice == 4:
+        genres = input("4. Search by genre: ")
+        book_found = 0
+        for index in range(0, len(title)):
+            if genre[index].lower() == genres.lower():
+                print()
+                print(f"{'Title':33}{'Author':25}{'Genre':24}{'Pages':12}{'Status'}")
+                print()
+                print(f"{title[index]:33}{author[index]:25}{genre[index]:24}{pgCount[index]:12}{status[index]}")
+                print()
+                book_found += 1
+        if book_found == 0:
+                print("No book was found.")
+    elif menu_choice == 5:
+        libNums = input("5. Search by library ID: ")
+        book_found = 0
+        for index in range(0, len(title)):
+            if libNum[index].lower() == libNums.lower():
+                print()
+                print(f"{'Title':33}{'Author':25}{'Genre':24}{'Pages':12}{'Status'}")
+                print()
+                print(f"{title[index]:33}{author[index]:25}{genre[index]:24}{pgCount[index]:12}{status[index]}")
+                print()
+                book_found += 1
+        if book_found == 0:
+                print("No book was found.")
+    elif menu_choice == 6:
+        status_ = input("6. Search by status: ")
+        book_found = 0
+        for index in range(0, len(title)):
+            if status[index].lower() == status_.lower():
+                print()
+                print(f"{'Title':33}{'Author':25}{'Genre':24}{'Pages':12}{'Status'}")
+                print()
+                print(f"{title[index]:33}{author[index]:25}{genre[index]:24}{pgCount[index]:12}{status[index]}")
+                print()
+                book_found += 1
+        if book_found == 0:
+                print("No book was found.")
+    elif menu_choice == 7:
+        print("Goodbye!")
